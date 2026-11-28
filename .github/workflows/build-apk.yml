@@ -1,33 +1,48 @@
 name: Build Athkari APK
+
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'AthkariAndroid-project.zip'
-      - '.github/workflows/build-apk.yml'
+      - "index.html"
+      - "AthkariAndroid-project.zip"
+      - ".github/workflows/build-apk.yml"
+
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Extract Android project
-        run: unzip -o AthkariAndroid-project.zip
-      - uses: actions/setup-java@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
-      - name: Install Android SDK packages
+          gradle-version: "8.7"
+
+      - name: Prepare Android project with the modified HTML
         run: |
-          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
-          yes | "$SDKMANAGER" --licenses
-          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+          unzip -q AthkariAndroid-project.zip -d /tmp/athkari-project
+          test -f /tmp/athkari-project/AthkariAndroid/app/src/main/assets/index.html
+          cp index.html /tmp/athkari-project/AthkariAndroid/app/src/main/assets/index.html
+
       - name: Build debug APK
-        run: gradle -p AthkariAndroid assembleDebug
-      - uses: actions/upload-artifact@v4
+        working-directory: /tmp/athkari-project/AthkariAndroid
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: athkari-apk
-          path: AthkariAndroid/app/build/outputs/apk/debug/*.apk
+          path: /tmp/athkari-project/AthkariAndroid/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          retention-days: 30
