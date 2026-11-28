@@ -1,27 +1,33 @@
-
 name: Build Athkari APK
 on:
   workflow_dispatch:
   push:
     paths:
       - 'AthkariAndroid-project.zip'
+      - '.github/workflows/build-apk.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Extract Android project
-      run: unzip -o AthkariAndroid-project.zip
-    - uses: actions/setup-java@v4
-      with:
-        distribution: temurin
-        java-version: '17'
-    - uses: android-actions/setup-android@v3
-    - uses: gradle/actions/setup-gradle@v4
-    - name: Build debug APK
-      run: gradle -p AthkariAndroid assembleDebug
-    - uses: actions/upload-artifact@v4
-      with:
-        name: athkari-apk
-        path: AthkariAndroid/app/build/outputs/apk/debug/*.apk
-
+      - uses: actions/checkout@v4
+      - name: Extract Android project
+        run: unzip -o AthkariAndroid-project.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
+          yes | "$SDKMANAGER" --licenses
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - name: Build debug APK
+        run: gradle -p AthkariAndroid assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: athkari-apk
+          path: AthkariAndroid/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
