@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أذكاري</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#23312b;--mut:#6b756f;--ac:#2f6b57;--ac2:#e3efe8;--bd:#e6dfcf;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a17;--card:#1a2420;--ink:#e8efe9;--mut:#98a69e;--ac:#7cc4a8;--ac2:#23352e;--bd:#2a3a33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a17;--card:#1a2420;--ink:#e8efe9;--mut:#98a69e;--ac:#7cc4a8;--ac2:#23352e;--bd:#2a3a33;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Arabic',Tahoma,sans-serif;padding-bottom:84px}
+.wrap{max-width:560px;margin:auto;padding:16px}
+h1{font-size:20px;margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;margin-bottom:12px}
+.q{font-family:'Noto Naskh Arabic','Traditional Arabic','Amiri',serif;font-size:24px;line-height:2;text-align:center}
+.mut{color:var(--mut)}
+.seg{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
+.chip,.ghost,.nav2 button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font:inherit}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.ctr{text-align:center;user-select:none;-webkit-tap-highlight-color:transparent}
+.big{--p:0;position:relative;width:120px;height:120px;margin:14px auto 6px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--ac2) 0);display:grid;place-items:center;color:var(--ac);font-size:38px;font-weight:700}
+.big::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}.big span{position:relative}
+.big.ok{color:var(--bg);background:var(--ac)}.big.ok::before{background:var(--ac)}
+.pop{animation:pop .28s}@keyframes pop{40%{transform:scale(1.1)}}@keyframes fi{from{opacity:0;transform:translateY(8px)}}#v{animation:fi .3s}
+body{background:radial-gradient(120% 55% at 50% 0%,var(--ac2),var(--bg) 65%) fixed}.card{box-shadow:0 8px 26px -14px rgba(0,0,0,.35)}#sd{float:left;padding:6px 12px;font-size:13px}
+.bar{height:4px;background:var(--ac2);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.nav2{display:flex;justify-content:space-between;align-items:center}
+.main{width:100%;padding:14px;border-radius:14px;border:0;background:var(--ac);color:var(--bg);font:inherit;font-size:16px}.main.done{background:var(--ac2);color:var(--ac)}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:16px;margin-bottom:10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;color:var(--ink);font:inherit;font-size:17px}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;color:var(--bg)}.row.on .ck{background:var(--ac);border-color:var(--ac)}
+.dys{display:flex;justify-content:space-around}.dy{text-align:center}.dy i{display:block;width:26px;height:26px;border-radius:50%;background:var(--ac);margin:0 auto 4px}
+.pt{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid var(--bd)}.pt.nx{color:var(--ac);font-weight:700}
+.acts{display:flex;gap:8px;justify-content:center;margin-top:8px}
+select{width:100%;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;padding:6px 2px}nav button.on{color:var(--ac);font-weight:700}
+nav span{display:block;font-size:20px}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px}
+.bn{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:9;background:var(--ac);color:var(--bg);padding:14px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5)}.bn button{background:var(--bg);color:var(--ac)}
+</style></head><body>
+<div class="wrap"><button id="sd" class="ghost" data-a="snd"></button><h1 id="h"></h1><div id="v"></div></div>
+<nav id="n"></nav>
+<script>
+const $=s=>document.querySelector(s),fa=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ld=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dk=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)};
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
+let log=ld('log',{}),prog=ld('prog',{}),fav=ld('fav',[]),free=ld('free',0),loc=ld('loc',{n:'دمشق',lat:33.5138,lon:36.2765});
+if(prog.k!==dk())prog={k:dk()};
+let set='m',i=0,filt='الكل',view='adhkar',heading=0;
+
+const KURSI='اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ';
+const MU='قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ';
+const TH='لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير';
+// [النص، العدد، الأقسام: m صباح، e مساء، p بعد الصلاة]
+const Z=[[KURSI,1],[MU,3],
+['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور',1,'m'],
+['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير',1,'e'],
+['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت',1],
+['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],
+['رضيت بالله ربًّا، وبالإسلام دينًا، وبمحمد ﷺ نبيًّا',3],
+['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم',7],
+['أعوذ بكلمات الله التامات من شر ما خلق',3,'e'],
+['سبحان الله وبحمده',100],[TH,10],
+['أستغفر الله',3,'p'],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام',1,'p'],
+[KURSI,1,'p'],['سبحان الله',33,'p'],['الحمد لله',33,'p'],['الله أكبر',33,'p'],[TH,1,'p']];
+const V=[['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨','اجعل لقلبك موعدًا يوميًا مع الذكر، ولو دقيقة واحدة.'],
+['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥–٦','الضيق مهما طال مقرون باليسر، فلا تستعجل الفرج.'],
+['وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ','الطلاق ٣','خذ بالأسباب ثم اطمئن، فالأمر كله بيد الله.'],
+['فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ','البقرة ١٥٢','الذكر علاقة بين اثنين، وتبدأ بكلمة منك.'],
+['وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ','الضحى ٥','أحسن الظن بربك، فعطاؤه قادم.'],
+['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','البقرة ٢٨٦','لا تحمّل نفسك فوق طاقتها، فالله لم يفعل.'],
+['وَاصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ','هود ١١٥','الإحسان الخفي لا يضيع عند الله.'],
+['وَقُل رَّبِّ زِدْنِي عِلْمًا','طه ١١٤','اطلب العلم كل يوم ولو قليلًا.']];
+const D=[['بداية اليوم','اللهم إني أسألك علمًا نافعًا، ورزقًا طيبًا، وعملًا متقبلًا'],
+['بداية اليوم','رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي'],
+['السفر','سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ'],
+['الكرب','لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ'],
+['الكرب','اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال'],
+['الكرب','يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين'],
+['الرزق','اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك'],
+['الرزق','رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ'],
+['النوم','باسمك اللهم أموت وأحيا']];
+const C=[['دمشق',33.5138,36.2765],['حلب',36.2021,37.1343],['حمص',34.7324,36.7137],['اللاذقية',35.5317,35.7901],['عمّان',31.9454,35.9284],['بغداد',33.3152,44.3661],['القاهرة',30.0444,31.2357],['مكة',21.3891,39.8579],['المدينة',24.4672,39.6111],['الرياض',24.7136,46.6753],['دبي',25.2048,55.2708],['إسطنبول',41.0082,28.9784]];
+
+const list=()=>Z.filter(z=>(z[2]||'me').includes(set)),cnt=()=>prog[set]||(prog[set]=[]);
+const mark=k=>{if(k==='p')return;const t=dk();log[t]=log[t]||{};log[t][k]=1;sv('log',log)};
+const tog=k=>{const t=dk();log[t]=log[t]||{};log[t][k]=log[t][k]?0:1;sv('log',log)};
+const seg=(arr,cur,a)=>`<div class="seg">${arr.map(([k,t])=>`<button class="chip${cur===k?' on':''}" data-a="${a}" data-k="${k}">${t}</button>`).join('')}</div>`;
+
+function rA(){
+ const v=$('#v'),s=seg([['m','الصباح'],['e','المساء'],['p','بعد الصلاة'],['f','مسبحة']],set,'seg');
+ if(set==='f'){v.innerHTML=s+`<div class="card ctr" data-a="free"><div class="big" style="--p:${(free%33)/33*100}"><span>${fa(free)}</span></div><p class="mut">المس للعدّ</p></div><div class="acts"><button class="ghost" data-a="reset">تصفير</button></div>`;return}
+ const L=list(),z=L[i],c=cnt()[i]||0,d=c>=z[1];
+ v.innerHTML=s+`<div class="card ctr" data-a="tap"><div class="q">${z[0]}</div><div class="big${d?' ok':''}" style="--p:${Math.min(100,c/z[1]*100)}"><span>${d?'✓':fa(c)}</span></div><p class="mut">${fa(Math.min(c,z[1]))} / ${fa(z[1])}</p><div class="bar"><i style="width:${Math.min(100,c/z[1]*100)}%"></i></div></div><div class="nav2"><button data-a="mv" data-k="-1">السابق</button><span class="mut">${fa(i+1)} من ${fa(L.length)}</span><button data-a="mv" data-k="1">التالي</button></div>`}
+function rW(){
+ const y=new Date(),n=Math.floor((y-new Date(y.getFullYear(),0,0))/864e5),w=V[n%V.length],dn=(log[dk()]||{}).w;
+ $('#v').innerHTML=`<div class="card"><div class="q">${w[0]}</div><p class="mut" style="text-align:center">${w[1]}</p></div><div class="card"><b>فكرة اليوم</b><p>${w[2]}</p></div><button class="main${dn?' done':''}" data-a="tog" data-k="w">${dn?'✓ أتممت ورد اليوم':'أتممت ورد اليوم'}</button>`}
+function rD(){
+ const cats=['الكل','★ المفضلة',...new Set(D.map(x=>x[0]))];
+ const L=D.map((x,k)=>[x,k]).filter(([x,k])=>filt==='الكل'||(filt==='★ المفضلة'?fav.includes(k):x[0]===filt));
+ $('#v').innerHTML=seg(cats.map(c=>[c,c]),filt,'f')+(L.map(([x,k])=>`<div class="card"><div class="mut" style="font-size:13px">${x[0]}</div><div class="q" style="font-size:22px">${x[1]}</div><div class="acts"><button class="ghost" data-a="fav" data-k="${k}">${fav.includes(k)?'♥ في المفضلة':'♡ حفظ'}</button><button class="ghost" data-a="share" data-k="${k}">مشاركة</button></div></div>`).join('')||'<p class="mut">لم تحفظ شيئًا بعد.</p>')}
+function rT(){
+ const l=log[dk()]||{},n=(l.m?1:0)+(l.e?1:0)+(l.w?1:0);
+ const msg=['يوم هادئ، ابدأ بما تيسّر ولو بذكر واحد.','خطوة طيبة، بارك الله فيك.','ما شاء الله، قارب يومك على الاكتمال.','أتممت يومك، تقبّل الله منك.'][n];
+ const rows=[['m','أذكار الصباح'],['e','أذكار المساء'],['w','الورد اليومي']].map(([k,t])=>`<button class="row${l[k]?' on':''}" data-a="tog" data-k="${k}"><span class="ck">${l[k]?'✓':''}</span>${t}</button>`).join('');
+ let wk='';for(let j=6;j>=0;j--){const d=new Date();d.setDate(d.getDate()-j);const x=log[dk(d)]||{},c=(x.m?1:0)+(x.e?1:0)+(x.w?1:0);wk+=`<div class="dy"><i style="opacity:${.15+c/3*.85}"></i><small class="mut">${d.toLocaleDateString('ar',{weekday:'short'})}</small></div>`}
+ $('#v').innerHTML=`<p class="mut">${msg}</p>${rows}<div class="card"><div class="dys">${wk}</div></div>`}
+
+// أوقات الصلاة (حساب فلكي محلي، رابطة العالم الإسلامي: الفجر ١٨°، العشاء ١٧°)
+const rad=Math.PI/180,sn=a=>Math.sin(a*rad),cs=a=>Math.cos(a*rad),as=x=>Math.asin(x)/rad,ac=x=>Math.acos(Math.max(-1,Math.min(1,x)))/rad;
+function times(lat,lon,date){
+ const tz=-date.getTimezoneOffset()/60,jd=Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/864e5+2440587.5-lon/360,D=jd+.5-2451545;
+ const g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*sn(g)+.02*sn(2*g))%360,e=23.439-3.6e-7*D;
+ const ra=((Math.atan2(cs(e)*sn(L),cs(L))/rad)/15+24)%24,d=as(sn(e)*sn(L));let eq=q/15-ra;eq=((eq+12)%24+24)%24-12;
+ const nn=12+tz-lon/15-eq,ha=a=>ac((-sn(a)-sn(lat)*sn(d))/(cs(lat)*cs(d)))/15;
+ const aa=-Math.atan(1/(1+Math.tan(Math.abs(lat-d)*rad)))/rad,hA=ha(aa);
+ return{fajr:nn-ha(18),sunrise:nn-ha(.833),dhuhr:nn+.017,asr:nn+hA,maghrib:nn+ha(.833),isha:nn+ha(17)}}
+const fmt=t=>{const m=Math.round(((t%24)+24)%24*60),h=Math.floor(m/60)%24;return fa(((h%12)||12)+':'+('0'+m%60).slice(-2))+' '+(h>=12?'م':'ص')};
+const qibla=(la,lo)=>{const p=la*rad,k=21.4225*rad,dl=(39.8262-lo)*rad;return(Math.atan2(Math.sin(dl),Math.cos(p)*Math.tan(k)-Math.sin(p)*Math.cos(dl))/rad+360)%360};
+function rP(){
+ const d=new Date(),T=times(loc.lat,loc.lon,d),nm=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']],now=d.getHours()+d.getMinutes()/60;
+ const nx=nm.filter(([k])=>k!=='sunrise').find(([k])=>T[k]>now)||nm[0],df=(T[nx[0]]-now+24)%24,qb=qibla(loc.lat,loc.lon);
+ const opts=(loc.n==='موقعي'?[['موقعي']]:[]).concat(C).map(c=>`<option${c[0]===loc.n?' selected':''}>${c[0]}</option>`).join('');
+ $('#v').innerHTML=`<select id="cs">${opts}</select><div class="acts" style="margin:0 0 12px"><button class="ghost" data-a="loc">📍 تحديد موقعي</button></div>
+<div class="card"><p class="mut" style="margin:0 0 6px">القادمة: ${nx[1]} بعد ${fa(Math.floor(df))} س ${fa(Math.round((df%1)*60))} د</p>${nm.map(([k,t])=>`<div class="pt${k===nx[0]?' nx':''}"><span>${t}</span><span>${fmt(T[k])}${k==='sunrise'?'':` <button class="ghost" style="padding:2px 10px;margin-right:8px" data-a="al" data-k="${k}">${al[k]?'🔔':'🔕'}</button>`}</span></div>`).join('')}<div style="margin-top:12px"><select id="ld">${[0,5,10,15].map(m=>`<option value="${m}"${m===lead?' selected':''}>${m?'تنبيه قبل الوقت بـ '+fa(m)+' دقائق':'تنبيه عند دخول الوقت'}</option>`).join('')}</select><button class="ghost" data-a="test">🔔 تجربة المنبّه</button></div><p class="mut" style="font-size:12px;margin:10px 0 0">اضغط الجرس بجانب كل صلاة لتفعيل منبّهها. المنبّه يعمل والتطبيق مفتوح، وللتنبيه وهو مغلق استخدم منبّه هاتفك. الحساب تقريبي بتوقيت جهازك وقد يختلف دقائق عن تقويم مسجدك.</p></div>
+<div class="card ctr"><b>القبلة: ${fa(Math.round(qb))}° من الشمال</b>
+<svg viewBox="-60 -60 120 120" width="200"><g id="dial" transform="rotate(${-heading})"><circle r="54" fill="none" stroke="var(--bd)" stroke-width="2"/><text y="-40" text-anchor="middle" font-size="10" fill="var(--mut)">ش</text><g transform="rotate(${qb})"><path d="M0-48L7-30H-7Z" fill="var(--ac)"/><line y1="-30" y2="14" stroke="var(--ac)" stroke-width="3"/></g></g></svg>
+<div class="acts"><button class="ghost" data-a="cmp">تفعيل البوصلة</button></div></div>`}
+const oh=e=>{const h=e.webkitCompassHeading!=null?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;heading=h;const g=$('#dial');if(g)g.setAttribute('transform','rotate('+(-h)+')')};
+async function sh(t){const x=t+'\n— أذكاري';try{if(navigator.share){await navigator.share({text:x});return}}catch(e){return}
+ try{await navigator.clipboard.writeText(x);toast('تم النسخ')}catch(e){const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('تم النسخ')}catch(e2){}a.remove()}}
+
+const S={tap:'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAGAAAIkgBJSUlJSUlJSUlJSUlJSUlJbW1tbW1tbW1tbW1tbW1tbW2SkpKSkpKSkpKSkpKSkpKStra2tra2tra2tra2tra2trbb29vb29vb29vb29vb29vb2/////////////////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJAQUAAAAAAAACJIdfmvzAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAAtspVp0ZIAC3a3s9zTwAgAAArrPJk9MAAAQ3xBBCM/gogQMQ80EIQQEBI5GCAAAAAAAwGGLmgQEAoFBIgQICdHOoZ/BGjRo0aNuf/qEIe5sAg7B95QEATggCH5fKA+//4OBiD7/8oD59QIRxJWQkAAAAAAEEkttyAwaIcU4IQb7CJWalSIABqRjWhpY+JvXphiLZBUJEXrKIRdWq3Pb4oFSRxLaxVfhqSfExEoilPFbUJy9oklfoOJAn9HdsR/Y3bMVVIlVNiOZUvCfZVsW/hb1Zdrl5uArk/aj2LXdoVr2z8HdDcdsjnu1Jn1nvgQab1X5/z+hULLDZwgvmVWuDBe8aHiWLr6hRr+v/pX0jONrPPiFDpvVdeaDFh0vPwezwaYtgAAAEVuxFnMCo7Gf1n0VmWH/+3LECIGSDOk43aeAAiCdYwHcPMjlki5SpoGyvv7DstwrmuSEpTRNElK0ioyhM8FSDlNovxOU6SETEyVK6yupjuJ0QouSOpXZvIUdqEnKaLiX0tpxG8WIlRpKptfRTlQnSmcq1gySPsQlcczmwq28F7FYWXUGBr2fX1mu95rWtcxVSINB01KgqdcEtpU6WAx4ikty1yJtIS/AgCGDoZmk0vmcQ3mSgKADxCAJeFeoYSujeAtjdRiiYidRj9Ok9BMiQoYQo/lUXY4jdRh1LkyXydX1YS5mskU0W5HQEOVTUaTOhLWF6r2RVlxiXP0uK6gO5k85MSicnssWRXRrPobK+u9i5hMV9QYvt66rB3mtf84fFn1LLHgVBUqZZoV3XGWqhUYKApjcxGqFEd3GJkQFAALBUdmLgiw6I//7cMQOgBHdTwIOJG3J6jPhZbKNuEyaT5LBC41qHIbsZYQjixwLESJfGrzFoR6udOVockQqmUKK2cNnaxgQpmyLCjbajGRoGyWFYblCy3VeREv3LqZM0zXmULu0u7mTLS7kZaOVFIxP3tpUpPY9RfXE6HtGf5mF1f3VZS/2qXLmMSXU0xJv9wAEetXf71XmHjGAIzOeNLBnRvrlhy/zzolA+Y7nirVfExz7OVj2qGopHau8sVtb6VFgIvRmQxobOqe803ZkBGtM+l9Yp5XDVbiCY/DAj0thbkW4vLHZMhQOFaQnJ9onETldrlF445qW+ThXRjjviBDXSj7pnFKFXvITCgBlWGn1gqH3dUWNMgV5W1fLKF7AiIiM8TFVzwWbciuGtKwauR0lSzYrPQ1uRiqzJNy16spBnVX/+3LEG4MR3YD8TCRryegiFsD0jdG81jbFQFBXD1KrKgE5rG7w6sAj8mzCkwUTAyw1LjfAzNRJAwKlqWpRtmvr/tYa0BJVYGJmfhRJf0KvyqFQCm8aFYomgoNlBfyO+XqLiV3oUSX7AuX/N00WENGgPWPAZwcoNoFiDKBlBtieD1ksONALTrJRWVWKjQfGSiNgWMKWSsrKGCggQdBZMoYHZZZZbHIyZZLLLLJUMjWWy/LLZSMjs//lkv///1lgMHDVVJW/+0X9LTf/+u38qp+mmiIslK1VfVXKqiqpt/8/+01TP///lVNMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMQpg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+3LEbQPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==',ok:'data:audio/mpeg;base64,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VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMRtg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+3LEbQPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMRtg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=',ui:'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//twwAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAAFAAAHWABVVVVVVVVVVVVVVVVVVVVVVVVVgICAgICAgICAgICAgICAgICAgICqqqqqqqqqqqqqqqqqqqqqqqqqqtXV1dXV1dXV1dXV1dXV1dXV1dXV//////////////////////////8AAAAATGF2YzYwLjMxAAAAAAAAAAAAAAAAJAS/AAAAAAAAB1jPM3IPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7cMQAAAzsv1xUNIASqqystzDwAQAAd3DuYQAACQAAABE66BAxCH//85zn1EArC4JgmCYrbSIATBMEwTDaPVEArFZOjnvhBGjnOc57BGjnSiBAgh/CGfwQCsVo29EAYUCBzggcKA+8QAgCcoCHEEoCAIYIf4IAg7ggGIIT8NuRpgEAAAAAAAIiUMpKjoABKYkKbLLxw9iph6kGqyvy/qxZb6LRilLjBVpYDhTbwtyv1axpD9QoGsTxkby+t2G6OQELUllozk7RysywcZvt8kD5Qovy4RO2I/ZYu8Wt7CTkOazqjk2b1PCY4MOLe9t1+rMS7eK5+8jKpjfQ4lPm24Oa6///MqMw02pYMODXH1a2df///////tuO45f7heatta8W0aFCx+YQABMAAABGXVollZMlsZm6eRH/+3LECQCRyOs5naeACdscYx3UjfiZASXKQDMSdarjLX2l0FlevWE5TpUM00qdQ1ZV0eadtRTOcpovGJuWi/FuFuOI/jiYlc5nMaS1CbnJtQ1DWaeC1M0qtrWC9OVCZrTsr20sCOcqpYmaNWCwsvtBVsz2vr8fD7FrPrPs1gldaCgl35BX++L/wkw3E0Fd5vBvADgFS5E3AUzBABGC4UmgkOmZAwmAQHFxAcDxfVoE/Yv4/SJ+IpqsolmlpS1QAy4hFhVtkJkLE2FhU1IqJdAKjYXDJw+hWRQ1VDS23G0OLETYpQAkMfr3rOAoa7NG2qN9VYKWEiJ3azfO9tOhi/rLPeZN6e5etxcArS12gozheIGBxCEmKlxqygduFmPAi6guIhxCyCETYJm1ATJxIQMLo5wRvUQYmvi02//7cMQZAhC9kQrNpG1B1YwfRY0wYElIWjagLMAhAzdHyIncmeY2eZPEPM8v0zqfopvxPCHfk4XnYVQqbZSggTC8kxLErwuZWGfPKGfkSGQVUaUtW7NUeB1iV8/yhwE6zSDTda/T5or2VgGiEa6HVCIxiHJyCJu8huRZumpESMcbFhulpJ1G4CQCqwlEWhKJz5iY3OT2i5dq1b7K3ml11rureEQVBUSjA6CoTDQihoSljxLERVyyzyU6eXaySEKjzbREVcevdCR7lh50REbVHj1AiEUNCJXLJnVDn6SP5FVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/+3LELQPAAAGkAAAAIAAANIAAAARVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7cMRtg8AAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU='};let sound=ld('snd',true);
+let warned=0;const snd=(k,v)=>{if(!sound)return;try{const a=new Audio(S[k]);a.volume=Math.min(1,v*2);a.play().catch(()=>{if(!warned){warned=1;toast('المتصفح حجب الصوت، افتح الملف بمتصفح Chrome وارفع صوت الوسائط')}})}catch(e){}},updS=()=>{$('#sd').textContent=sound?'🔊 الصوت':'🔇 صامت'},pop=()=>{const b=$('.big');if(b)b.classList.add('pop')};
+const AC=window.AudioContext||window.webkitAudioContext;let actx,al=ld('al',{}),lead=ld('lead',0),fired=ld('fired',{});
+fired=Object.fromEntries(Object.entries(fired).filter(([x])=>x.startsWith(dk())));
+const PN={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+const prep=()=>{try{actx=actx||new AC();actx.resume();window.Notification&&Notification.permission==='default'&&Notification.requestPermission()}catch(e){}};
+const chime=()=>{try{actx=actx||new AC();actx.resume();const n=actx.currentTime,sr=actx.sampleRate;[0,.3,.6].forEach(t=>{const len=Math.floor(sr*.07),buf=actx.createBuffer(1,len,sr),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/sr*180);const x=actx.createBufferSource();x.buffer=buf;const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=1.2;const g=actx.createGain();g.gain.value=2.2;x.connect(f);f.connect(g);g.connect(actx.destination);x.start(n+t)})}catch(e){}};
+function alarm(k,test){const msg=test?'هذه تجربة المنبّه':(lead?'بعد '+fa(lead)+' دقائق: صلاة '+PN[k]:'حان وقت صلاة '+PN[k]);chime();setTimeout(chime,2500);setTimeout(chime,5000);
+ try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ try{if(window.Notification&&Notification.permission==='granted')new Notification('أذكاري',{body:msg,tag:'prayer'})}catch(e){}
+ const b=document.createElement('div');b.className='bn';b.innerHTML='<span>🕌 '+msg+'</span><button class="ghost">تم</button>';b.querySelector('button').onclick=()=>b.remove();document.body.appendChild(b);setTimeout(()=>b.remove(),120000)}
+function chk(){const d=new Date(),T=times(loc.lat,loc.lon,d),nw=d.getHours()*60+d.getMinutes();
+ for(const k in PN){if(!al[k])continue;const tg=Math.round(T[k]*60)-lead,id=dk()+k+lead;if(nw>=tg&&nw<tg+3&&!fired[id]){fired[id]=1;sv('fired',fired);alarm(k)}}}
+setInterval(chk,15000);
+const H={al:k=>{al[k]=al[k]?0:1;sv('al',al);if(al[k]){prep();toast('تم تفعيل منبّه '+PN[k])}rP()},test:()=>{prep();alarm('fajr',1)},snd:()=>{sound=!sound;sv('snd',sound);updS();if(sound)snd('ui',.4)},seg:k=>{set=k;i=0;rA()},
+ tap:()=>{const L=list(),z=L[i],a=cnt(),c=a[i]||0;if(c<z[1]){a[i]=c+1;vib();sv('prog',prog);snd(c+1>=z[1]?'ok':'tap',c+1>=z[1]?.7:.6);if(L.every((q,k)=>(a[k]||0)>=q[1]))mark(set)}rA();pop()},
+ mv:k=>{i=Math.max(0,Math.min(list().length-1,i+(+k)));rA()},
+ free:()=>{free++;sv('free',free);vib();snd(free%33?'tap':'ok',.6);rA();pop()},reset:()=>{free=0;sv('free',0);rA()},
+ tog:k=>{tog(k);if((log[dk()]||{})[k])snd('ok',.6);R[view]()},f:k=>{filt=k;rD()},
+ fav:k=>{k=+k;fav=fav.includes(k)?fav.filter(x=>x!==k):fav.concat(k);sv('fav',fav);rD()},share:k=>sh(D[+k][1]),
+ loc:()=>{navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{loc={n:'موقعي',lat:p.coords.latitude,lon:p.coords.longitude};sv('loc',loc);rP()},()=>toast('تعذّر تحديد الموقع، اختر مدينتك'),{timeout:10000}):toast('الموقع غير مدعوم')},
+ cmp:async()=>{try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return}}catch(e){}
+  addEventListener('deviceorientationabsolute',oh,true);addEventListener('deviceorientation',oh,true);toast('حرّك الجهاز لمعايرة البوصلة')}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){if(!['tap','free','snd','tog'].includes(b.dataset.a))snd('ui',.35);H[b.dataset.a](b.dataset.k)}});
+document.addEventListener('change',e=>{if(e.target.id==='ld'){lead=+e.target.value;sv('lead',lead);return}if(e.target.id==='cs'){const c=C.find(x=>x[0]===e.target.value);if(c){loc={n:c[0],lat:c[1],lon:c[2]};sv('loc',loc);rP()}}});
+const R={adhkar:rA,wird:rW,dua:rD,today:rT,prayer:rP},NV=[['adhkar','📿','أذكار'],['wird','📖','الورد'],['dua','🤲','أدعية'],['today','✅','إنجازي'],['prayer','🕌','الصلاة']];
+function show(){view=R[location.hash.slice(1)]?location.hash.slice(1):'adhkar';$('#h').innerHTML='أذكاري<small class="mut" style="display:block;font-size:13px;font-weight:400">'+new Date().toLocaleDateString('ar-SA-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</small>';updS();const vv=$('#v');vv.style.animation='none';vv.offsetHeight;vv.style.animation='';
+ $('#n').innerHTML=NV.map(([k,ic,t])=>`<button class="${k===view?'on':''}" onclick="snd('ui',.35);location.hash='${k}'"><span>${ic}</span>${t}</button>`).join('');R[view]();window.scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+</script></body></html>
